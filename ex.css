@@ -1,0 +1,74 @@
+h1 {
+  color: blue;              
+  text-align: center;
+  font-size: 36px;
+  text-transform: uppercase;
+}
+
+body {
+  background-color: skyblue;  
+  font-family: Arial;
+  margin: 5px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+div {
+  border: 1px solid red;
+  padding: 10px;
+  margin: 10px;
+}
+
+ul {
+  list-style-type: square;
+  padding-left: 20px;
+  color: darkgreen;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  background : #fff;
+}
+table, th, td {
+  border: 2px solid black;
+  padding: 8px;
+}
+
+h2 {
+  font-size: 28px;
+  color: darkred;
+  text-decoration: underline;
+}
+
+img {
+  width: 200px;
+  height: 300PX;
+  border-radius:70px;
+}
+
+a {
+  color: darkblue;
+  text-decoration: none;
+}
+a:hover {
+  color: red;
+  text-decoration: underline;
+}
+
+h5 {
+  font-size: 18px;
+  color: purple;
+  letter-spacing: 2px;
+}
+
+h6 {
+  font-size: 14px;
+  color: gray;
+  font-style: italic;
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Dialogue Box Example</title>
+   <script>
+      // Alert box
+      alert("Alert Message");
+
+      // Confirm box
+      let userResponse = confirm("SUBMIT ?");
+      if (userResponse) {
+         alert("You Confirmed");
+      } else {
+         alert("You Cancelled");
+      }
+
+      // Prompt box
+      let userName = prompt("Enter your Name:", "New User");
+      if (userName != null && userName != "") {
+         alert("Hello " + userName + " 👋 Welcome!");
+      } else {
+         alert("Not Valid");
+      }
+   </script>
+</head>
+<body>
+   <h2>Dialogue Box Example in JavaScript</h2>
+</body>
+</html>

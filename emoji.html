@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Emojis</title>
+<style>
+body {
+    display: flex;
+    justify-content: center; 
+    background-color: orange;
+    font-size: 90px;
+}
+
+@keyframes emoji {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(90px); }
+    0% { transform: translateY(0); } 
+}
+
+.face {
+    display: inline;
+    animation: emoji 1s infinite;
+    transition: transform 0.3s;
+}
+
+.face:hover {
+    transform: translateY(70px); 
+}
+</style>
+</head>
+<body>
+    <div class="face">😀</div>
+    <div class="face">😎</div>
+    <div class="face">😂</div>
+    <div class="face">🥳</div>
+    <div class="face">🤦‍</div>
+    <div class="face">😁</div>
+    <div class="face">🤔</div>
+    <div class="face">🙄</div>
+    <div class="face">🤑</div>
+</body>
+</html>

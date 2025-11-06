@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ALT Attribute Demo</title>
+  <style>
+    body{font-family: Arial, sans-serif; line-height:1.4; padding:16px; background:#fffdf0}
+    .box{border:1px solid #ccc; padding:12px; margin:12px 0; background:#f7fbff}
+    img{border:1px solid #ddd; padding:4px; margin-right:8px}
+    code{background:#fff3c4; padding:2px 4px}
+  </style>
+</head>
+<body>
+
+<h1>Using <code>alt</code> with Images</h1>
+
+<div class="box">
+  <h3>1) Good: meaningful image with alt</h3>
+  <!-- This loads correctly; alt is for accessibility/SEO -->
+  <img src="student.jpg" alt="Two college students studying with a laptop" width="240" height="160">
+  <p><strong>Why:</strong> If someone uses a screen reader, it will read the description.
+  If image fails, text tells what was there.</p>
+</div>
+
+<div class="box">
+  <h3>2) Broken image → alt text shows</h3>
+  <!-- Wrong path on purpose to show fallback -->
+  <img src="no-file-here.png" alt="Campus library building at sunset" width="240" height="160">
+  <p><strong>Tip:</strong> If the file is missing/slow internet, browser shows the <em>alt</em> text instead of a blank box.</p>
+</div>
+
+<div class="box">
+  <h3>3) Decorative image → empty alt</h3>
+  <!-- Purely decorative: empty alt so screen readers skip it -->
+  <img src="divider.png" alt="" width="240" height="20">
+  <p><strong>Rule:</strong> If the image adds no meaning (just design), use <code>alt=""</code> so assistive tech ignores it.</p>
+</div>
+
+<div class="box">
+  <h3>4) Complex image with caption</h3>
+  <figure>
+    <img src="bar-chart.png" alt="Bar chart of students per class: BCA 45, MCA 38, BSc 52" width="300" height="180">
+    <figcaption>Figure: Enrollment by class (BCA, MCA, BSc).</figcaption>
+  </figure>
+  <p><strong>Why:</strong> For charts/graphs, write a concise <em>alt</em> summary and add details in <code>&lt;figcaption&gt;</code>.</p>
+</div>
+
+</body>
+</html>

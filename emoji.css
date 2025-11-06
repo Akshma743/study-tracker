@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bouncing Faces</title>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    height: 100vh;
+    background-color: #f0f0f0;
+    font-size: 50px;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
+}
+
+.face {
+    display: inline-block;
+    animation: bounce 1s infinite;
+}
+
+/* Thoda delay lagake alag-alag bounce */
+.face:nth-child(2) { animation-delay: 0.2s; }
+.face:nth-child(3) { animation-delay: 0.4s; }
+.face:nth-child(4) { animation-delay: 0.6s; }
+</style>
+</head>
+<body>
+    <div class="face">😀</div>
+    <div class="face">😎</div>
+    <div class="face">😂</div>
+    <div class="face">🥳</div>
+</body>
+</html>

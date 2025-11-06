@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mouse Events & Button Click Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body bgcolor="orange">
+
+  <h2>Mouse Event Demonstration</h2>
+
+  <div onmouseover="document.getElementById('msg').innerHTML='Mouse is over the box!'" 
+       onmousemove="document.getElementById('msg').innerHTML='Mouse is moving!'">
+       Hover or Move Mouse Here
+  </div>
+
+  <button id="helloBtn" 
+          onclick="document.getElementById('msg').innerHTML='Welcome to Scripting'" 
+          ondblclick="document.getElementById('msg').innerHTML='Thank you for using Scripting'">
+          Hello
+  </button>
+
+  <p id="msg"></p>
+
+</body>
+</html>

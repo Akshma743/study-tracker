@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> CSS</title>
+<style>
+/* Element selector */
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #eee;
+    padding: 20px;
+}
+
+/* Class selector */
+.box {
+    width: 100px;
+    height: 100px;
+    background: blue;
+    display: inline-block;
+    margin: 10px;
+    transition: transform 0.5s, background 0.5s; /* smooth hover */
+}
+
+/* ID selector */
+#red-box {
+    background: red;
+}
+
+#pink-box {
+    background: cyan;
+}
+
+/* Hover effect (pseudo-class) */
+.box:hover {
+    transform: scale(1.2);
+    background: green;
+}
+
+
+
+/* Animation keyframes */
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Animated box */
+#orange-box {
+    width: 100px;
+    height: 10px;
+    background: orange;
+    margin: 10px auto;
+    animation: bounce 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<h2>Animation & Transition In CSS</h2>
+
+<div class="box"></div>
+<div class="box" id="red-box"></div>
+<div class="box" id="pink-box"></div>
+<div id="orange-box"></div>
+
+</body>
+</html>

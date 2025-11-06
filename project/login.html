@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Delicious Bite</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+    }
+    .login-box {
+      background: rgba(255, 0, 0, 0.08);
+      border: 1px solid #b30000;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      backdrop-filter: blur(7px);
+      box-shadow: 0 0 15px #b30000;
+    }
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #ffd900;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      background: #222;
+      border: 1px solid #b30000;
+      color: white;
+      border-radius: 5px;
+    }
+    .login-btn {
+      background: #b30000;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    .login-btn:hover {
+      background: #ff0000;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">Delicious Bite</h1>
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="login.html" class="active">Login</a>
+    </nav>
+  </header>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+      <input type="text" id="username" placeholder="Enter Username" />
+      <input type="password" id="password" placeholder="Enter Password" />
+      <button class="login-btn" onclick="loginUser()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    function loginUser() {
+      let user = document.getElementById('username').value;
+      let pass = document.getElementById('password').value;
+      if(user.length > 0 && pass.length > 0) {
+        localStorage.setItem("loggedIn", true);
+        alert("Login Successful ✅");
+        window.location.href = "menu.html";
+      } else {
+        alert("Please fill all fields");
+      }
+    }
+  </script>
+</body>
+</html>
+
+// LOGIN SYSTEM
+function loginUser() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  // Allow any non-empty username/password — this is a fake login to enable ordering.
+  if (username.length > 0 && password.length > 0) {
+    localStorage.setItem('loggedIn', 'true');
+    localStorage.setItem('username', username);
+    alert('Login Successful!');
+    window.location.href = 'menu.html';
+  } else {
+    alert('Please enter both username and password to continue.');
+  }
+}
+
+// Check login status
+function requireLogin() {
+  if (localStorage.getItem('loggedIn') !== 'true') {
+    alert('Please login first to place an order.');
+    window.location.href = 'login.html';
+  }
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Room Booking | RoyalStay</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #bbdefb);
+    }
+
+    header {
+      background: #0d47a1;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+
+    .result {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #0d47a1;
+    }
+
+    .login-warning {
+      color: red;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .login-container {
+      display: none;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      padding: 25px;
+      max-width: 400px;
+      margin: 40px auto;
+    }
+
+    .toggle-link {
+      color: #0d47a1;
+      cursor: pointer;
+      text-align: center;
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .logout-btn {
+      background: #b71c1c;
+      margin-top: 10px;
+    }
+
+    .user-info {
+      text-align: center;
+      font-weight: bold;
+      color: #0d47a1;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>RoyalStay Hotel Booking</header>
+
+  <div id="loginBox" class="login-container">
+    <h2 id="loginTitle">Login</h2>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="Enter your email">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button onclick="login()">Login</button>
+
+    <span class="toggle-link" onclick="showSignup()">Don't have an account? Sign up</span>
+  </div>
+
+  <div id="signupBox" class="login-container">
+    <h2>Sign Up</h2>
+
+    <label for="newEmail">Email:</label>
+    <input type="email" id="newEmail" placeholder="Enter your email">
+
+    <label for="newPassword">Password:</label>
+    <input type="password" id="newPassword" placeholder="Create password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <span class="toggle-link" onclick="showLogin()">Already have an account? Login</span>
+  </div>
+
+  <div class="container" id="bookingBox" style="display:none;">
+    <h2>Book Your Room</h2>
+
+    <label for="roomType">Room Type:</label>
+    <select id="roomType">
+      <option value="ac">AC Room</option>
+      <option value="nonac">Non-AC Room</option>
+    </select>
+
+    <label for="roomCount">No. of Double Seater Rooms:</label>
+    <input type="number" id="roomCount" min="1" placeholder="Enter number of rooms">
+
+    <label for="days">No. of Days:</label>
+    <input type="number" id="days" min="1" placeholder="Enter number of days">
+
+    <button onclick="bookRoom()">Book Room</button>
+
+    <div class="login-warning" id="loginWarning"></div>
+    <div class="result" id="result"></div>
+
+    <div class="user-info" id="userInfo"></div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("signupBox").style.display = "none";
+      document.getElementById("bookingBox").style.display = "none";
+    }
+
+    function showSignup() {
+      document.getElementById("signupBox").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+    }
+
+    function signup() {
+      const email = document.getElementById("newEmail").value;
+      const pass = document.getElementById("newPassword").value;
+
+      if (email === "" || pass === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPass", pass);
+      alert("Signup successful! Please login now.");
+      showLogin();
+    }
+
+    function login() {
+      const email = document.getElementById("email").value;
+      const pass = document.getElementById("password").value;
+      const savedEmail = localStorage.getItem("userEmail");
+      const savedPass = localStorage.getItem("userPass");
+
+      if (email === savedEmail && pass === savedPass) {
+        localStorage.setItem("loggedInUser", email);
+        showBooking();
+      } else {
+        alert("Invalid login details");
+      }
+    }
+
+    function showBooking() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("signupBox").style.display = "none";
+      document.getElementById("bookingBox").style.display = "block";
+
+      const user = localStorage.getItem("loggedInUser");
+      document.getElementById("userInfo").innerHTML = "Logged in as: " + user;
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      showLogin();
+    }
+
+    function isLoggedIn() {
+      return localStorage.getItem("loggedInUser") !== null;
+    }
+
+    function bookRoom() {
+      const type = document.getElementById("roomType").value;
+      const rooms = parseInt(document.getElementById("roomCount").value);
+      const days = parseInt(document.getElementById("days").value);
+      const resultBox = document.getElementById("result");
+      const warning = document.getElementById("loginWarning");
+
+      resultBox.innerHTML = "";
+      warning.innerHTML = "";
+
+      if (!isLoggedIn()) {
+        warning.innerHTML = "⚠️ Please login before booking!";
+        return;
+      }
+
+      if (isNaN(rooms) || isNaN(days) || rooms <= 0 || days <= 0) {
+        resultBox.innerHTML = "Please enter valid number of rooms and days.";
+        return;
+      }
+
+      let pricePerRoom = type === "ac" ? 3000 : 2000;
+      let total = pricePerRoom * rooms * days;
+
+      resultBox.innerHTML = `
+        ✅ Booking Summary: <br>
+        Room Type: ${type.toUpperCase()} <br>
+        Rooms: ${rooms} Double Seater <br>
+        Days: ${days} <br>
+        Total Cost: ₹${total}
+      `;
+    }
+
+    // Auto show correct section on load
+    window.onload = function() {
+      if (isLoggedIn()) {
+        showBooking();
+      } else {
+        showLogin();
+      }
+    }
+  </script>w
+</body>
+</html>
