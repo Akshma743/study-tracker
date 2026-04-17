@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="p-4">
+
+<h2 class="text-center">Student Portal</h2>
+
+<!-- Tabs Navigation -->
+<ul class="nav nav-tabs">
+  <li class="nav-item">
+    <a class="nav-link active" data-bs-toggle="tab" href="#dashboard">Dashboard</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#courses">Courses</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" href="#result">Result</a>
+  </li>
+</ul>
+
+<!-- Tabs Content -->
+<div class="tab-content mt-3">
+
+  <div class="tab-pane container active" id="dashboard">
+    <h4>Welcome Student</h4>
+    <p>This is your dashboard.</p>
+  </div>
+
+  <div class="tab-pane container fade" id="courses">
+    <h4>Your Courses</h4>
+    <p>Java, DBMS, Computer Networks</p>
+  </div>
+
+  <div class="tab-pane container fade" id="result">
+    <h4>Your Result</h4>
+    <p>All subjects passed successfully.</p>
+  </div>
+
+</div>
+
+
+<br><br>
+
+<!-- Pills Navigation -->
+<h4>Student Options</h4>
+
+<ul class="nav nav-pills">
+
+  <li class="nav-item">
+    <a class="nav-link active" data-bs-toggle="pill" href="#profile">Profile</a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="pill" href="#settings">Settings</a>
+  </li>
+
+</ul>
+
+<!-- Pills Content -->
+<div class="tab-content mt-3">
+
+  <div class="tab-pane container active" id="profile">
+    <p>Student Name: Akshma Sharma</p>
+  </div>
+
+  <div class="tab-pane container fade" id="settings">
+    <p>Change Password and Notifications here.</p>
+  </div>
+
+</div>
+
+
+<br><br>
+
+<!-- Popover Button -->
+
+<button type="button" class="btn btn-success"
+data-bs-toggle="popover"
+title="Student Help"
+data-bs-content="Contact admin if you face any issue.">
+Help
+</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+
+popoverTriggerList.map(function (popoverTriggerEl) {
+  return new bootstrap.Popover(popoverTriggerEl)
+})
+
+</script>
+
+</body>
+</html>

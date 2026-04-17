@@ -1,41 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bouncing Faces</title>
-<style>
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 40px;
     height: 100vh;
-    background-color: #f0f0f0;
-    font-size: 50px;
+    margin: 0;
+    font-size: 120px;
 }
 
 @keyframes bounce {
     0% { transform: translateY(0); }
-    50% { transform: translateY(-30px); }
+    50% { transform: translateY(-70px); }
     100% { transform: translateY(0); }
 }
 
 .face {
-    display: inline-block;
+    position: relative;
     animation: bounce 1s infinite;
+    transition: transform 0.3s;
 }
 
-/* Thoda delay lagake alag-alag bounce */
-.face:nth-child(2) { animation-delay: 0.2s; }
-.face:nth-child(3) { animation-delay: 0.4s; }
-.face:nth-child(4) { animation-delay: 0.6s; }
-</style>
-</head>
-<body>
-    <div class="face">😀</div>
-    <div class="face">😎</div>
-    <div class="face">😂</div>
-    <div class="face">🥳</div>
-</body>
-</html>
+.face::after {
+    content: attr(text);
+    position: absolute;
+    transform: translateX(-50%);
+    background: cyan;
+    color: black;
+    font-size: 20px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+/* Show text on hover */
+.face:hover::after {
+    opacity: 1;
+}

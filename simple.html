@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chandigarh University</title>
+
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        h2 {
+            color: green;
+        }
+
+        p {
+            color: brown;
+        }
+
+        .box {
+            background-color: lightyellow;
+            padding: 15px;
+            border: 2px solid orange;
+        }
+
+        .question {
+            margin-top: 20px;
+            color: purple;
+        }
+
+        .form-box {
+            margin-top: 15px;
+            display: none;
+            background-color: #e6ffe6;
+            padding: 15px;
+            border: 1px solid green;
+        }
+
+        input {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Chandigarh University</h1>
+
+    <h2>About the University</h2>
+
+    <div class="box">
+        <p>
+            Chandigarh University is a private university located in Punjab, India.
+            It offers various undergraduate and postgraduate courses.
+        </p>
+    </div>
+
+    <div class="question">
+        <p><b>Do you study in this university?</b></p>
+        <button onclick="showForm()">Yes</button>
+        <button onclick="hideForm()">No</button>
+    </div>
+
+    <div class="form-box" id="studentForm">
+        <p>Enter your details:</p>
+        UID: <br>
+        <input type="text"><br>
+
+        Name: <br>
+        <input type="text"><br>
+
+        Course: <br>
+        <input type="text"><br><br>
+
+        <button>Submit</button>
+    </div>
+
+    <!-- JavaScript file link -->
+    <script src="formsubmission.js"></script>
+
+</body>
+</html>

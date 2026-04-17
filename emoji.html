@@ -1,41 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Emojis</title>
-<style>
-body {
-    display: flex;
-    justify-content: center; 
-    background-color: orange;
-    font-size: 90px;
-}
-
-@keyframes emoji {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(90px); }
-    0% { transform: translateY(0); } 
-}
-
-.face {
-    display: inline;
-    animation: emoji 1s infinite;
-    transition: transform 0.3s;
-}
-
-.face:hover {
-    transform: translateY(70px); 
-}
-</style>
+<meta charset="UTF-8">
+<title>Bouncing Emojis</title>
+<link rel="stylesheet" href="emoji.css">
 </head>
 <body>
-    <div class="face">😀</div>
-    <div class="face">😎</div>
-    <div class="face">😂</div>
-    <div class="face">🥳</div>
-    <div class="face">🤦‍</div>
-    <div class="face">😁</div>
-    <div class="face">🤔</div>
-    <div class="face">🙄</div>
-    <div class="face">🤑</div>
+
+<div class="face" text="Happy Face">😀</div>
+<div class="face" text="Cool Dude">😎</div>
+<div class="face" text="Funny Laugh">😂</div>
+<div class="face" text="Party Time">🥳</div>
+<div class="face" text="Thinking">🤔</div>
+<div class="face" text="Annoyed">🙄</div>
+<div class="face" text="Money Mind">🤑</div>
+
+
+<script src="emoji.js"></script>
 </body>
 </html>

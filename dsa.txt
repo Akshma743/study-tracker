@@ -1,0 +1,573 @@
+main-
+
+import javax.swing.*;
+import java.awt.*;
+
+public class MainFrame extends JFrame {
+
+    DrawPanel drawPanel;
+
+    public MainFrame() {
+        setTitle("DSA Visualizer");
+        setSize(800, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        // 🔥 Tabbed Pane
+       
+        
+        
+        JTabbedPane tabbedPane = new JTabbedPane();
+
+        JPanel sortingPanel = new JPanel(new BorderLayout());
+        JPanel searchingPanel = new JPanel(new BorderLayout());
+
+        // 🔥 Draw Panels
+        drawPanel = new DrawPanel();
+        drawPanel.setBackground(Color.BLACK);
+
+        DrawPanel searchPanel = new DrawPanel();
+        searchPanel.setBackground(Color.BLACK);
+        StackPanel stackPanel = new StackPanel();
+        JTextField stackInput = new JTextField(5);
+
+        JButton pushBtn = new JButton("Push");
+        JButton popBtn = new JButton("Pop");
+
+        pushBtn.addActionListener(e -> {
+            try {
+                int val = Integer.parseInt(stackInput.getText());
+                stackPanel.push(val);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Enter valid number!");
+            }
+        });
+
+        popBtn.addActionListener(e -> {
+            stackPanel.pop();
+        });
+        JPanel stackControl = new JPanel();
+
+        stackControl.add(new JLabel("Value: "));
+        stackControl.add(stackInput);
+        stackControl.add(pushBtn);
+        stackControl.add(popBtn);
+        
+        QueuePanel queuePanel = new QueuePanel();
+        JTextField queueInput = new JTextField(5);
+
+        JButton enqueueBtn = new JButton("Enqueue");
+        JButton dequeueBtn = new JButton("Dequeue");
+
+        enqueueBtn.addActionListener(e -> {
+            try {
+                int val = Integer.parseInt(queueInput.getText());
+                queuePanel.enqueue(val);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Enter valid number!");
+            }
+        });
+        dequeueBtn.addActionListener(e -> {
+            queuePanel.dequeue();
+        });
+
+        // 🔥 Sorting Controls
+        JPanel panel = new JPanel();
+
+        JButton generateBtn = new JButton("Generate Array");
+
+        String[] options = {"Bubble Sort", "Quick Sort"};
+        JComboBox<String> algoBox = new JComboBox<>(options);
+
+        JButton startBtn = new JButton("Start Sorting");
+        startBtn.addActionListener(e -> {
+            String selected = (String) algoBox.getSelectedItem();
+
+            if (selected.equals("Bubble Sort")) {
+                drawPanel.bubbleSort();
+            } else {
+                drawPanel.quickSort();
+            }
+        });
+
+        JButton resetBtn = new JButton("Reset");
+        resetBtn.addActionListener(e -> drawPanel.resetArray());
+
+        JSlider speedSlider = new JSlider(10, 300, 100);
+        speedSlider.addChangeListener(e -> drawPanel.setSpeed(speedSlider.getValue()));
+
+        generateBtn.addActionListener(e -> {
+            drawPanel.generateArray();
+            drawPanel.repaint();
+        });
+        
+
+        // 🔥 Add sorting controls
+        panel.add(generateBtn);
+        panel.add(startBtn);
+        panel.add(resetBtn);
+        panel.add(new JLabel("Speed: "));
+        panel.add(speedSlider);
+        panel.add(new JLabel("Algorithm: "));
+        panel.add(algoBox);
+
+        // 🔥 Searching Controls (SEPARATE)
+        JTextField searchField = new JTextField(5);
+        JButton searchBtn = new JButton("Search");
+
+        searchBtn.addActionListener(e -> {
+            try {
+                int target = Integer.parseInt(searchField.getText());
+                searchPanel.linearSearch(target);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Enter valid number!");
+            }
+        });
+
+        JPanel searchControlPanel = new JPanel();
+        searchControlPanel.add(new JLabel("Search: "));
+        searchControlPanel.add(searchField);
+        searchControlPanel.add(searchBtn);
+
+        // 🔥 Sorting tab
+        sortingPanel.add(panel, BorderLayout.NORTH);
+        sortingPanel.add(drawPanel, BorderLayout.CENTER);
+
+        // 🔥 Searching tab (FIXED 💯)
+        searchingPanel.add(searchControlPanel, BorderLayout.NORTH);
+        searchingPanel.add(searchPanel, BorderLayout.CENTER);
+
+        // 🔥 Tabs
+        tabbedPane.addTab("Sorting", sortingPanel);
+        tabbedPane.addTab("Searching", searchingPanel);
+        JPanel stackTab = new JPanel(new BorderLayout());
+
+        stackTab.add(stackControl, BorderLayout.NORTH);
+        stackTab.add(stackPanel, BorderLayout.CENTER);
+
+        tabbedPane.addTab("Stack", stackTab);
+        JPanel queueControl = new JPanel();
+
+        queueControl.add(new JLabel("Value: "));
+        queueControl.add(queueInput);
+        queueControl.add(enqueueBtn);
+        queueControl.add(dequeueBtn);
+        
+        JPanel queueTab = new JPanel(new BorderLayout());
+
+        queueTab.add(queueControl, BorderLayout.NORTH);
+        queueTab.add(queuePanel, BorderLayout.CENTER);
+
+        tabbedPane.addTab("Queue", queueTab);
+        
+        LinkedListPanel listPanel = new LinkedListPanel();
+        JTextField listInput = new JTextField(5);
+
+        JButton insertBtn = new JButton("Insert");
+        JButton deleteBtn = new JButton("Delete");
+
+        insertBtn.addActionListener(e -> {
+            try {
+                int val = Integer.parseInt(listInput.getText());
+                listPanel.insert(val);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Enter valid number!");
+            }
+        });
+
+        deleteBtn.addActionListener(e -> {
+            try {
+                int val = Integer.parseInt(listInput.getText());
+                listPanel.delete(val);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Enter valid number!");
+            }
+        });           
+       
+        JPanel listControl = new JPanel();
+
+        listControl.add(new JLabel("Value: "));
+        listControl.add(listInput);
+        listControl.add(insertBtn);
+        listControl.add(deleteBtn);
+        JPanel listTab = new JPanel(new BorderLayout());
+
+        listTab.add(listControl, BorderLayout.NORTH);
+        listTab.add(listPanel, BorderLayout.CENTER);
+
+        tabbedPane.addTab("Linked List", listTab);
+
+        add(tabbedPane);
+       
+
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new MainFrame();
+    }
+}
+
+
+
+
+
+stack-
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.Stack;
+
+public class StackPanel extends JPanel {
+
+    Stack<Integer> stack = new Stack<>();
+
+    public StackPanel() {
+        setBackground(Color.BLACK);
+    }
+
+    // PUSH
+    public void push(int value) {
+        stack.push(value);
+        repaint();
+    }
+
+    // POP
+    public void pop() {
+        if (!stack.isEmpty()) {
+            stack.pop();
+            repaint();
+        }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int x = getWidth() / 2 - 40;
+        int y = getHeight() - 50;
+
+        for (int i = stack.size() - 1; i >= 0; i--) {
+
+            g.setColor(Color.CYAN);
+            g.fillRect(x, y, 80, 40);
+
+            g.setColor(Color.BLACK);
+            g.drawString(String.valueOf(stack.get(i)), x + 30, y + 25);
+
+            y -= 50;
+        }
+    }
+}
+
+
+drwapanel-
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.Random;
+
+public class DrawPanel extends JPanel {
+
+    int[] array;
+    int currentIndex = -1;
+    int comparingIndex = -1;
+    int speed = 100;
+    int searchIndex = -1;
+    int foundIndex = -1;
+
+    public DrawPanel() {
+        array = new int[8];
+        generateArray();
+    }
+
+    // 🔥 Generate random values
+    public void generateArray() {
+        Random rand = new Random();
+        for (int i = 0; i < array.length; i++) {
+            array[i] = rand.nextInt(300) + 50;
+        }
+
+        // 🔥 reset all highlights
+        currentIndex = -1;
+        comparingIndex = -1;
+        searchIndex = -1;
+        foundIndex = -1;
+    }
+
+    // 🔥 Drawing
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int width = getWidth() / array.length;
+
+        for (int i = 0; i < array.length; i++) {
+
+            if (i == foundIndex) {
+                g.setColor(Color.BLUE);
+            }
+            else if (i == searchIndex) {
+                g.setColor(Color.YELLOW);
+            }
+            else if (i == currentIndex || i == comparingIndex) {
+                g.setColor(Color.RED);
+            }
+            else {
+                g.setColor(Color.GREEN);
+            }
+
+            int height = array[i];
+
+            // 🔥 better spacing
+            g.fillRect(i * width, getHeight() - height, width - 10, height);
+
+            // 🔥 number display
+            g.setColor(Color.WHITE);
+            g.drawString(String.valueOf(array[i]), i * width + 10, getHeight() - height - 10);
+        }
+    }
+
+    // 🔥 Bubble Sort
+    public void bubbleSort() {
+        new Thread(() -> {
+            for (int i = 0; i < array.length - 1; i++) {
+                for (int j = 0; j < array.length - i - 1; j++) {
+
+                    currentIndex = j;
+                    comparingIndex = j + 1;
+
+                    if (array[j] > array[j + 1]) {
+                        int temp = array[j];
+                        array[j] = array[j + 1];
+                        array[j + 1] = temp;
+                    }
+
+                    repaint();
+
+                    try {
+                        Thread.sleep(speed);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+
+            currentIndex = -1;
+            comparingIndex = -1;
+            repaint();
+
+        }).start();
+    }
+
+    // 🔥 Reset
+    public void resetArray() {
+        generateArray();
+        repaint();
+    }
+
+    // 🔥 Speed control
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    // 🔥 Quick Sort
+    public void quickSort() {
+        new Thread(() -> {
+            quickSortHelper(0, array.length - 1);
+
+            currentIndex = -1;
+            comparingIndex = -1;
+            repaint();
+        }).start();
+    }
+
+    private void quickSortHelper(int low, int high) {
+        if (low < high) {
+            int pi = partition(low, high);
+
+            quickSortHelper(low, pi - 1);
+            quickSortHelper(pi + 1, high);
+        }
+    }
+
+    private int partition(int low, int high) {
+        int pivot = array[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            currentIndex = j;
+            comparingIndex = high;
+
+            if (array[j] < pivot) {
+                i++;
+
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+
+            repaint();
+
+            try {
+                Thread.sleep(speed);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        int temp = array[i + 1];
+        array[i + 1] = array[high];
+        array[high] = temp;
+
+        repaint();
+
+        return i + 1;
+    }
+
+    // 🔥 Linear Search
+    public void linearSearch(int target) {
+        new Thread(() -> {
+
+            // 🔥 reset previous search
+            foundIndex = -1;
+
+            for (int i = 0; i < array.length; i++) {
+
+                searchIndex = i;
+                repaint();
+
+                try {
+                    Thread.sleep(speed);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+
+                if (array[i] == target) {
+                    foundIndex = i;
+                    repaint();
+                    break;
+                }
+            }
+
+            searchIndex = -1;
+            repaint();
+
+        }).start();
+    }
+}
+
+
+ll-
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+
+public class LinkedListPanel extends JPanel {
+
+    ArrayList<Integer> list = new ArrayList<>();
+
+    public LinkedListPanel() {
+        setBackground(Color.BLACK);
+    }
+
+    // INSERT at end
+    public void insert(int value) {
+        list.add(value);
+        repaint();
+    }
+
+    // DELETE by value (IMPORTANT 🔥)
+    public void delete(int value) {
+        list.remove(Integer.valueOf(value)); // remove specific value
+        repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int x = 100;
+        int y = getHeight() / 2;
+
+        // 🔥 HEAD label
+        if (!list.isEmpty()) {
+            g.setColor(Color.WHITE);
+            g.drawString("HEAD →", 20, y + 25);
+        }
+
+        for (int i = 0; i < list.size(); i++) {
+
+            // node
+            g.setColor(Color.PINK);
+            g.fillRect(x, y, 60, 40);
+
+            g.setColor(Color.BLACK);
+            g.drawString(String.valueOf(list.get(i)), x + 20, y + 25);
+
+            // arrow
+            if (i < list.size() - 1) {
+                g.setColor(Color.WHITE);
+                g.drawString("→", x + 65, y + 25);
+            }
+
+            x += 100;
+        }
+    }
+}
+
+qq-
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class QueuePanel extends JPanel {
+
+    Queue<Integer> queue = new LinkedList<>();
+
+    public QueuePanel() {
+        setBackground(Color.BLACK);
+    }
+
+    // ENQUEUE
+    public void enqueue(int value) {
+        queue.add(value);
+        repaint();
+    }
+
+    // DEQUEUE
+    public void dequeue() {
+        if (!queue.isEmpty()) {
+            queue.poll();
+            repaint();
+        }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int x = 50;
+        int y = getHeight() / 2;
+
+        for (int val : queue) {
+
+            g.setColor(Color.ORANGE);
+            g.fillRect(x, y, 60, 40);
+
+            g.setColor(Color.BLACK);
+            g.drawString(String.valueOf(val), x + 20, y + 25);
+
+            x += 70;
+        }
+
+        // labels
+        g.setColor(Color.WHITE);
+        g.drawString("Front", 50, y - 10);
+        g.drawString("Rear", x - 70, y - 10);
+    }
+}

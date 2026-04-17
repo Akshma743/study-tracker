@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStudy  - 🔥 ATTRACTIVE LAYOUT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(25px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.25);
+        }
+
+        .header-section {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #fff, #f0f0f0, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255,255,255,0.4);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #fff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0,255,136,0.6);
+            margin: 30px 0;
+        }
+
+        .task-item {
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            border-left: 5px solid #4facfe;
+            display: flex;
+            align-items: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+        }
+
+        .task-item:hover {
+            border-left-color: #00ff88;
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0,255,136,0.2);
+        }
+
+        .task-item.completed {
+            border-left-color: #00ff88 !important;
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            margin-right: 18px;
+            accent-color: #00ff88;
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+
+        #taskInput {
+            background: rgba(255,255,255,0.18) !important;
+            border: 2px solid rgba(255,255,255,0.25) !important;
+            color: white !important;
+            font-size: 1.15rem !important;
+            padding: 18px 25px !important;
+            border-radius: 16px !important;
+            outline: none !important;
+            font-weight: 500 !important;
+            backdrop-filter: blur(15px) !important;
+            transition: all 0.3s ease;
+        }
+
+        #taskInput::placeholder {
+            color: rgba(255,255,255,0.75) !important;
+        }
+
+        #taskInput:focus {
+            border-color: #00ff88 !important;
+            box-shadow: 0 0 25px rgba(0,255,136,0.4) !important;
+            background: rgba(255,255,255,0.25) !important;
+            transform: scale(1.02);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            padding: 15px 30px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 1.05rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .schedule-task, .break-task {
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 14px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .schedule-task {
+            background: rgba(0,255,136,0.15);
+            border-left: 6px solid #00ff88;
+        }
+
+        .break-task {
+            background: rgba(255,193,7,0.2);
+            border-left: 6px solid #ffc107;
+        }
+
+        /* 🎵 MUSIC HEADER */
+        .music-card {
+            background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,255,136,0.1)) !important;
+            border: 1px solid rgba(0,255,136,0.3) !important;
+        }
+
+        @media (max-width: 992px) {
+            .timer-display { font-size: 3.5rem !important; }
+            .main-title { font-size: 2.2rem !important; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding-top: 60px; }
+            .timer-display { font-size: 2.8rem !important; }
+            .main-title { font-size: 1.8rem !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔥 ATTRACTIVE HEADER WITH MUSIC -->
+    <div class="container-fluid px-4 px-lg-5">
+        <div class="header-section">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8 col-md-7 col-12 text-center text-lg-start">
+                    <h1 class="main-title">SmartStudy</h1>
+                    <p class="subtitle mb-0">Master your focus </p>
+                </div>
+                <div class="col-lg-4 col-md-5 col-12">
+                    <div class="glass-card music-card p-4 text-center">
+                        <i class="fas fa-music fa-2x text-success mb-3 d-block" id="musicIcon"></i>
+                        <h6 class="text-white mb-3 fw-bold">🎵 Focus Music</h6>
+                        <button class="btn btn-success w-100 py-3 fs-6" id="musicBtn">
+                            <i class="fas fa-play me-2" id="playIcon"></i><span id="musicBtnText">Play</span>
+                        </button>
+                        <div id="musicText" class="text-white-50 mt-2 small">Lo-fi beats for deep focus</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔥 MAIN 3-COLUMN LAYOUT -->
+        <div class="row g-4">
+            <!-- TASKS - LEFT -->
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="glass-card p-5">
+                    <div class="d-flex align-items-center justify-content-between mb-5">
+                        <h3 class="text-white mb-0">
+                            <i class="fas fa-tasks me-3 text-success fs-2"></i>Tasks
+                        </h3>
+                        <span class="badge bg-success fs-6 px-3 py-2" id="taskCount">0</span>
+                    </div>
+                    <div class="input-group mb-5">
+                        <input type="text" class="form-control" id="taskInput" 
+                               placeholder="💡 Add task (Java, Python, Math...)">
+                        <button class="btn btn-primary px-4" id="addBtn">
+                            <i class="fas fa-plus fs-5"></i>
+                        </button>
+                    </div>
+                    <div id="taskContainer" style="max-height: 420px; overflow-y: auto;">
+                        <!-- Tasks will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMER - CENTER (BIGGEST) -->
+            <div class="col-xl-4 col-lg-4 col-md-12">
+                <div class="glass-card p-5 text-center">
+                    <h3 class="text-white mb-5">
+                        <i class="fas fa-stopwatch me-3 text-warning fs-2"></i> Timer
+                    </h3>
+                    <div class="timer-display" id="timer">25:00</div>
+                    <div class="d-grid gap-3 mb-5">
+                        <button class="btn btn-warning btn-lg px-5 py-4 fs-5" id="startBtn">
+                            <i class="fas fa-play me-3"></i>START SESSION
+                        </button>
+                        <button class="btn btn-secondary btn-lg px-5 py-4 fs-5" id="pauseBtn" disabled>
+                            <i class="fas fa-pause me-3"></i>PAUSE
+                        </button>
+                        <button class="btn btn-danger btn-lg px-5 py-4 fs-5" id="resetBtn">
+                            <i class="fas fa-stop me-3"></i>RESET
+                        </button>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-4">
+                            <button class="btn btn-outline-light w-100 py-4 fs-6" data-min="25">
+                                <i class="fas fa-clock me-1"></i>25m
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-light w-100 py-4 fs-6" data-min="50">
+                                <i class="fas fa-clock me-1"></i>50m
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-success w-100 py-4 fs-6" data-min="5">
+                                <i class="fas fa-coffee me-1"></i>Break
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLAN + NOTES - RIGHT (TALL) -->
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-calendar-alt me-3 text-info fs-3"></i>
+                        <h4 class="text-white mb-0">Study Plan</h4>
+                    </div>
+                    <div class="mb-4">
+                        <input type="number" class="form-control bg-transparent text-white text-center py-4 fs-6 fw-bold" 
+                               id="hoursInput" value="4" min="1" max="12">
+                    </div>
+                    <button class="btn btn-success w-100 py-4 mb-4 fs-6" id="generateBtn">
+                        <i class="fas fa-magic me-2"></i>✨ Generate Plan
+                    </button>
+                    <div id="planOutput" style="max-height: 300px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="glass-card p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-sticky-note me-3 text-primary fs-3"></i>
+                        <h5 class="text-white mb-0">Quick Notes</h5>
+                    </div>
+                    <textarea class="form-control bg-transparent text-white py-3 px-3 border-0" 
+                              rows="8" id="notes" 
+                              placeholder="✍️ Jot down important points, formulas, or ideas... Auto-saves!"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class StudyApp {
+            constructor() {
+                this.tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+                this.notes = localStorage.getItem('notes') || '';
+                this.timer = 25 * 60;
+                this.isRunning = false;
+                this.interval = null;
+                this.musicPlaying = false;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.renderTasks();
+                document.getElementById('notes').value = this.notes;
+                document.getElementById('taskInput').focus();
+            }
+
+            bindEvents() {
+                document.getElementById('addBtn').onclick = () => this.addTask();
+                document.getElementById('taskInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.addTask();
+                });
+
+                document.getElementById('startBtn').onclick = () => this.startTimer();
+                document.getElementById('pauseBtn').onclick = () => this.pauseTimer();
+                document.getElementById('resetBtn').onclick = () => this.resetTimer();
+
+                document.querySelectorAll('[data-min]').forEach(btn => {
+                    btn.onclick = () => {
+                        const mins = parseInt(btn.dataset.min);
+                        this.timer = mins * 60;
+                        this.updateTimerDisplay();
+                    };
+                });
+
+                document.getElementById('generateBtn').onclick = () => this.generatePlan();
+                document.getElementById('musicBtn').onclick = () => this.toggleMusic();
+
+                document.getElementById('notes').addEventListener('input', (e) => {
+                    localStorage.setItem('notes', e.target.value);
+                });
+            }
+
+            addTask() {
+                const input = document.getElementById('taskInput');
+                const text = input.value.trim();
+                if (!text) return;
+
+                this.tasks.push({
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                });
+
+                input.value = '';
+                input.focus();
+                
+                localStorage.setItem('tasks', JSON.stringify(this.tasks));
+                this.renderTasks();
+            }
+
+
+            renderTasks() {
+                const container = document.getElementById('taskContainer');
+                const count = document.getElementById('taskCount');
+                
+                if (this.tasks.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5 text-white-50">
+                            <i class="fas fa-clipboard-list fa-5x mb-4 opacity-75"></i>
+                            <h5 class="mb-3">No tasks yet</h5>
+                            <p class="fs-6">Add your first study task above 👆</p>
+                        </div>
+                    `;
+                    count.textContent = '0';
+                    count.className = 'badge bg-secondary fs-6 px-3 py-2';
+                    return;
+                }
+
+                container.innerHTML = this.tasks.map(task => `
+                    <div class="task-item ${task.completed ? 'completed' : ''}">
+                        <input type="checkbox" class="task-checkbox" 
+                               ${task.completed ? 'checked' : ''} 
+                               onchange="studyApp.completeTask(${task.id})">
+                        <span style="flex: 1; cursor: pointer;" onclick="studyApp.completeTask(${task.id})">
+                            ${task.text}
+                        </span>
+                        <i class="fas fa-trash text-danger ms-auto fs-5 p-2" 
+                           onclick="studyApp.deleteTask(${task.id})" style="cursor: pointer; opacity: 0.8;" 
+                           title="Delete task"></i>
+                    </div>
+                `).join('');
+
+                count.textContent = this.tasks.length;
+                count.className = `badge bg-success fs-6 px-3 py-2`;
+            }
+
+            completeTask(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    task.completed = !task.completed;
+                    localStorage.setItem('tasks', JSON.stringify(this.tasks));
+                    this.renderTasks();
+                }
+            }
+
+            deleteTask(id) {
+                this.tasks = this.tasks.filter(t => t.id !== id);
+                localStorage.setItem('tasks', JSON.stringify(this.tasks));
+                this.renderTasks();
+            }
+
+            updateTimerDisplay() {
+                const minutes = Math.floor(this.timer / 60);
+                const seconds = this.timer % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+
+            startTimer() {
+                if (this.isRunning || this.timer === 0) return;
+                
+                this.isRunning = true;
+                document.getElementById('startBtn').style.display = 'none';
+                document.getElementById('pauseBtn').style.display = 'block';
+                
+                this.interval = setInterval(() => {
+                    this.timer--;
+                    this.updateTimerDisplay();
+                    
+                    if (this.timer <= 0) {
+                        clearInterval(this.interval);
+                        this.isRunning = false;
+                        document.getElementById('startBtn').style.display = 'block';
+                        document.getElementById('pauseBtn').style.display = 'none';
+                        this.timer = 25 * 60;
+                        this.updateTimerDisplay();
+                        // Vibrant notification
+                        if (Notification.permission === 'granted') {
+                            new Notification('🎉 Session Complete!', {
+                                body: 'Great job! Take a break or start next task.',
+                                icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%2300ff88"/></svg>'
+                            });
+                        } else {
+                            alert('🎉 TIME UP! Amazing work! Take a break 💪');
+                        }
+                    }
+                }, 1000);
+            }
+
+            pauseTimer() {
+                this.isRunning = false;
+                clearInterval(this.interval);
+                document.getElementById('startBtn').style.display = 'block';
+                document.getElementById('pauseBtn').style.display = 'none';
+            }
+
+            generatePlan() {
+                const hours = parseInt(document.getElementById('hoursInput').value);
+                const output = document.getElementById('planOutput');
+                
+                if (this.tasks.length === 0) {
+                    output.innerHTML = `
+                        <div class="text-center py-4 text-white-50">
+                            <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                            <p class="fs-6 mb-0">Add tasks first to generate plan!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const totalMinutes = hours * 60;
+                const breakTime = 10;
+                const slots = this.tasks.length;
+                const timePerTask = Math.floor((totalMinutes - (breakTime * (slots - 1))) / slots);
+                
+                let html = '<div class="text-center mb-4 pb-3"><h5 class="text-success fw-bold">📅 ' + hours + ' Hour Study Plan</h5></div>';
+                let currentTime = 0;
+                
+                this.tasks.forEach((task, index) => {
+                    const endTime = currentTime + timePerTask;
+                    html += `
+                        <div class="schedule-task">
+                            <strong class="text-white">${Math.floor(currentTime/60)}:${(currentTime%60).toString().padStart(2,'0')} 
+                            → ${Math.floor(endTime/60)}:${(endTime%60).toString().padStart(2,'0')}</strong>
+                            <div class="mt-1">${task.text} <span class="badge bg-success">${timePerTask}min</span></div>
+                        </div>
+                    `;
+                    currentTime = endTime;
+                    
+                    if (index < slots - 1) {
+                        const breakEnd = currentTime + breakTime;
+                        html += `
+                            <div class="break-task">
+                                <i class="fas fa-coffee me-2 text-warning"></i>
+                                <strong>${Math.floor(currentTime/60)}:${(currentTime%60).toString().padStart(2,'0')} 
+                                → ${Math.floor(breakEnd/60)}:${(breakEnd%60).toString().padStart(2,'0')}</strong>
+                                <div class="mt-1">🧘‍♀️ 10 Min Break</div>
+                            </div>
+                        `;
+                        currentTime = breakEnd;
+                    }
+                });
+                
+                output.innerHTML = html;
+            }
+
+            toggleMusic() {
+                const icon = document.getElementById('playIcon');
+                const text = document.getElementById('musicText');
+                const musicIcon = document.getElementById('musicIcon');
+                const btnText = document.getElementById('musicBtnText');
+                
+                if (this.musicPlaying) {
+                    this.musicPlaying = false;
+                    icon.className = 'fas fa-play me-2';
+                    btnText.textContent = 'Play';
+                    text.textContent = 'Lo-fi beats for deep focus';
+                    musicIcon.style.color = '#00ff88';
+                } else {
+                    this.musicPlaying = true;
+                    icon.className = 'fas fa-pause me-2';
+                    btnText.textContent = 'Pause';
+                    text.textContent = '🎵 Focus Music Active';
+                    musicIcon.style.color = '#00ff00';
+                    
+                    // Smooth ambient sound
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    oscillator.frequency.setValueAtTime(432, audioCtx.currentTime);
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + 2);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 2);
+                }
+            }
+        }
+
+        // Request notification permission
+        if (Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // START APP
+        const studyApp = new StudyApp();
+    </script>
+</body>
+</html>

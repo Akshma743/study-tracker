@@ -1,168 +1,180 @@
-// MENU DATA (12 Real Food Items)
-const menuItems = [
- { name: "Maggie", image: "images/Maggie.jpg" },
- { name: "Rasmalai", image: "images/rasmalaai.jpg" },
- { name: "Pasta", image: "images/pasta.jpg" },
- { name: "Paneer Naan", image: "images/paneer_naan.jpg" },
- { name: "Balusaahi", image: "images/balusaahi.jpg" },
- { name: "Chilli Potato", image: "images/chilli_potato.jpg" },
- { name: "Sandwich", image: "images/sandwich.jpg" },
- { name: "Noodles", image: "images/noodles.jpg" },
- { name: "Pizza", image: "images/pizza.jpg" },
- { name: "Coffee", image: "images/coffee.jpg" },
- { name: "Biryani", image: "images/biryani.jpg" },
- { name: "Burger", image: "images/burger.jpg" },
- { name: "Roll", image: "images/roll.jpg" }
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Navbar background on scroll
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 100) {
+        navbar.style.background = 'rgba(0,0,0,0.95)';
+        navbar.style.backdropFilter = 'blur(10px)';
+    } else {
+        navbar.style.background = 'rgba(0,0,0,0.8)';
+        navbar.style.backdropFilter = 'none';
+    }
+});
+
+// Animate skill bars when in viewport
+function animateSkillBars() {
+    const skillBars = document.querySelectorAll('.skill-progress');
+    skillBars.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const width = bar.getAttribute('data-width');
+            bar.style.width = width;
+        }
+    });
+}
+
+// Intersection Observer for skill bars
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateSkillBars();
+        }
+    });
+}, { threshold: 0.5 });
+
+observer.observe(document.querySelector('#skills'));
+
+// Projects data
+const projects = [
+    {
+        title: "E-Commerce Website",
+        description: "Fully responsive shopping platform with cart functionality",
+        image: "https://via.placeholder.com/400x250/0d6efd/ffffff?text=E-Commerce",
+        technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+        link: "#"
+    },
+    {
+        title: "Task Management App",
+        description: "Modern task manager with drag & drop functionality",
+        image: "https://via.placeholder.com/400x250/28a745/ffffff?text=Task+Manager",
+        technologies: ["HTML", "CSS", "JavaScript", "LocalStorage"],
+        link: "#"
+    },
+    {
+        title: "Weather Dashboard",
+        description: "Real-time weather app with API integration",
+        image: "https://via.placeholder.com/400x250/ffc107/000000?text=Weather+App",
+        technologies: ["HTML", "CSS", "JavaScript", "API"],
+        link: "#"
+    },
+    {
+        title: "Portfolio Website",
+        description: "This very website you're viewing right now!",
+        image: "https://via.placeholder.com/400x250/6f42c1/ffffff?text=Portfolio",
+        technologies: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+        link: "#"
+    }
 ];
 
+// Load projects dynamically
+function loadProjects() {
+    const container = document.getElementById('projects-container');
+    container.innerHTML = projects.map(project => `
+        <div class="col-lg-6 col-xl-3">
+            <div class="card h-100 shadow-sm hover-card border-0 project-card">
+                <img src="${project.image}" class="card-img-top" alt="${project.title}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">${project.title}</h5>
+                    <p class="card-text flex-grow-1">${project.description}</p>
+                    <div class="tech-tags mb-3">
+                        ${project.technologies.map(tech => `<span class="badge bg-primary me-1">${tech}</span>`).join('')}
+                    </div>
+                    <a href="${project.link}" class="btn btn-outline-primary mt-auto">View Project</a>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
 
-// RENDER MENU ITEMS
-const menuContainer = document.getElementById("menuContainer");
-if(menuContainer){
-  menuItems.forEach(item => {
-  const div = document.createElement("div");
-  div.className = "menu-item";
-  div.innerHTML = `
-    <img src="${item.image}" alt="${item.name}" />
-    <h3>${item.name}</h3>
-    <p>₹${item.price}</p>
-    <button class="orderBtn" data-name="${item.name}" data-price="${item.price}">Order Now</button>
-  `;
-  menuContainer.appendChild(div);
+// Contact form handling
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Simulate form submission
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    btn.disabled = true;
+    
+    setTimeout(() => {
+        alert('Thank you for your message! I will get back to you soon. 🚀');
+        this.reset();
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }, 2000);
 });
 
-
-// ORDER PROCESS
-const orderPopup = document.getElementById("orderPopup");
-
-document.addEventListener("click", (e) => {
-  if (e.target.classList.contains("orderBtn")) {
-    if (!localStorage.getItem("loggedIn")) {
-      alert("Please login first to order.");
-      window.location.href = "login.html";
-      return;
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadProjects();
+    
+    // Typing effect for hero text (optional enhancement)
+    const heroText = document.querySelector('.lead');
+    if (heroText) {
+        const text = heroText.textContent;
+        heroText.textContent = '';
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                heroText.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+       setTimeout(typeWriter, 1000); // Start after 1 second
     }
-
-    const food = e.target.dataset.name;
-    const price = e.target.dataset.price;
-    const qty = prompt(`How many plates of ${food}?`);
-    if(!qty) return;
-    const address = prompt("Enter your delivery address");
-    if(!address) return;
-
-    orderPopup.innerHTML = `<div class='popup-box'>Thanks for ordering <b>${food}</b>!<br>Only Cash On Delivery Available.</div>`;
-    orderPopup.classList.remove("hidden");
-
-    setTimeout(()=>orderPopup.classList.add("hidden"), 2500);
-  }
-});
-
-// LOGIN SYSTEM
-const loginForm = document.getElementById("loginForm");
-if(loginForm){
-  loginForm.addEventListener("submit", (e)=>{
-    e.preventDefault();
-    localStorage.setItem("loggedIn", true);
-    alert("Login Successful");
-    window.location.href = "index.html";
-  });
-}
-
-// FEEDBACK
-const feedbackForm = document.getElementById("feedbackForm");
-if(feedbackForm){
-  feedbackForm.addEventListener("submit", (e)=>{
-    e.preventDefault();
-    alert("Thanks for your feedback!");
-  });
-}
-
-// JOB APPLY
-const jobButtons = document.querySelectorAll(".applyBtn");
-jobButtons.forEach(btn =>{
-  btn.addEventListener("click", ()=>{
-    const name = prompt("Enter your full name");
-    const email = prompt("Enter your email");
-    const address = prompt("Enter your address");
-    const date = new Date();
-    date.setDate(date.getDate() + Math.floor(Math.random()*5)+1);
-
-    alert(`Thanks for applying!\nInterview Address: Chandigarh Sector 17 Star City Delicious Bite\nInterview Date: ${date.toDateString()}`);
-  });
-});
-// JOB APPLICATION SYSTEM
-document.getElementById("jobForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-
-  let name = document.getElementById("jobName").value.trim();
-  let email = document.getElementById("jobEmail").value.trim();
-  let address = document.getElementById("jobAddress").value.trim();
-
-  if (name === "" || email === "" || address === "") {
-    alert("Please fill all fields.");
-    return;
-  }
-
-  // Generate Interview Date (within next 3 days)
-  let today = new Date();
-  let interviewDate = new Date(today);
-  interviewDate.setDate(today.getDate() + Math.floor(Math.random() * 3) + 1);
-
-  // Generate Random Time (10 AM - 5 PM)
-  let hour = Math.floor(Math.random() * 7) + 10;
-  let minutes = Math.floor(Math.random() * 60);
-
-  // Format
-  let finalDate = interviewDate.toDateString();
-  let finalTime = `${hour}:${minutes.toString().padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
-
-  let popup = document.getElementById("jobPopup");
-  popup.innerHTML = `
-    <h3>Application Submitted ✅</h3>
-    <p><strong>${name}</strong>, Your Interview Details:</p>
-    <p>Date: <b>${finalDate}</b></p>
-    <p>Time: <b>${finalTime}</b></p>
-    <button class="btn" onclick="this.parentElement.classList.add('hidden')">OK</button>
-  `;
-  popup.classList.remove("hidden");
-
-  document.getElementById("jobForm").reset();
-});
-// JOB APPLY BUTTON CLICK
-document.querySelectorAll(".apply-btn").forEach(btn => {
-  btn.addEventListener("click", function () {
-    let job = this.getAttribute("data-job");
-
-    let name = prompt("Enter your Name:");
-    if (!name) return;
-
-    let email = prompt("Enter your Email:");
-    if (!email) return;
-
-    let address = prompt("Enter your Address:");
-    if (!address) return;
-
-    // Interview Date
-    let today = new Date();
-    let interviewDate = new Date();
-    interviewDate.setDate(today.getDate() + Math.floor(Math.random() * 3) + 1);
-
-    // Time
-    let hour = Math.floor(Math.random() * 7) + 10;
-    let minutes = Math.floor(Math.random() * 60);
-
-    let finalTime = `${hour}:${minutes.toString().padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
-
-    let popup = document.getElementById("jobPopup");
-    popup.innerHTML = `
-      <h3>Application Submitted ✅</h3>
-      <p><b>Job Applied:</b> ${job}</p>
-      <p><b>Name:</b> ${name}</p>
-      <p><b>Interview Location:</b><br> Chandigarh Sector 17<br> Star City Delicious Bite</p>
-      <p><b>Date:</b> ${interviewDate.toDateString()}</p>
-      <p><b>Time:</b> ${finalTime}</p>
-      <button class="btn" onclick="this.parentElement.classList.add('hidden')">OK</button>
-    `;
-    popup.classList.remove("hidden");
-  });
+    
+    // Counter animation for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.card-body h5');
+        counters.forEach(counter => {
+            const target = parseInt(counter.textContent);
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(current);
+                }
+            }, 20);
+        });
+    }
+    
+    // Trigger counter animation when about section is visible
+    const aboutObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                aboutObserver.unobserve(entry.target);
+            }
+        });
+    });
+    
+    aboutObserver.observe(document.querySelector('#about'));
+    
+    // Parallax effect for hero section
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero-section');
+        if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
 });

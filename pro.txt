@@ -1,0 +1,3 @@
+Human Error Pattern Analyzer (Java)
+Fraud Behavior Pattern Detector (Logic-Based)
+AI-Based Live Interview Evaluation System
